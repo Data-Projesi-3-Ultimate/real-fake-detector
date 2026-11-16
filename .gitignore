@@ -1,0 +1,16 @@
+# Python sanal ortamı ve önbellek dosyaları
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# İşletim sistemi ve IDE dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Proje veri ve çıktı klasörleri (Depoya yüklenmesini istemiyorsan aktif bırak)
+for-2seconds/
+spektrogram_png/
