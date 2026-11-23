@@ -1,0 +1,85 @@
+# ==============================================================================
+# Real vs. Fake Audio Deepfake Detector — Merkezi Yapılandırma Dosyası
+# ==============================================================================
+# Tüm veri yolları görecelidir (Windows ve Linux'ta sorunsuz çalışır).
+# İsterseniz data_dir yolunu kendi diskinizdeki klasöre göre değiştirebilirsiniz.
+
+seed: 42
+
+paths:
+  data_root: "data"
+  asvspoof5_dir: "data/asvspoof5"
+  in_the_wild_dir: "data/in_the_wild"
+  dfadd_dir: "data/dfadd"
+  for2sec_dir: "data/for-2seconds"        # Tarık'ın mevcut for-2seconds klasörü varsa buraya kopyalayın veya tam yol yazın
+  manifests_dir: "manifests"
+  checkpoints_dir: "checkpoints"
+  outputs_dir: "outputs"
+
+# Veri hazırlığı ve 5-Fold Speaker-Disjoint Çapraz Doğrulama (CV) ayarları
+data:
+  # Ana CV veri seti seçimi: "asvspoof5" (önerilen) veya "for2sec" (hızlı deneme için)
+  primary_dataset: "asvspoof5"
+  # ASVspoof 5 için hangi protokoller kullanılsın: "dev_only" (~20 GB disk) veya "train_and_dev" (~57.5 GB disk)
+  asvspoof5_split_mode: "dev_only"
+  # 16 GB GPU'da 4 modeli x 5 Fold makul sürede (saatler içinde) eğitmek için dengeli çalışma seti boyutu:
+  # Gerçek (bonafide) + Sahte (spoof) eşit (50% / 50%) ve konuşmacı-dengeli örneklenir.
+  # 20000 = 10.000 gerçek + 10.000 sahte (önerilen: hızlı ve istatistiksel olarak çok güçlü)
+  # Tamamını kullanmak için null yazın.
+  max_samples_for_cv: 20000
+  n_folds: 5                              # Hocanın şartı: k-fold cross-validation (k=5, konuşmacı-ayrık)
+  eda_audio_sample_count: 1000            # EDA sessizlik/süre analizi için okunacak rastgele dosya sayısı
+
+# Ses Ön-İşleme (Pre-processing) ayarları
+audio:
+  sample_rate: 16000                      # 16 kHz Mono standart
+  duration_sec: 4.0                       # Sabit pencere: 4 saniye = 64.000 örnek
+  rms_target_db: -20.0                    # RMS ses yüksekliği normalizasyonu
+  trim_silence: true                      # Sessizlik kısayolu (shortcut learning) önlemi
+  trim_top_db: 25                         # Baş/son sessizlik eşiği (dB)
+  n_mels: 128                             # 2D Log-Mel Spektrogram bant sayısı
+  n_fft: 1024
+  hop_length: 256
+
+# Donanım ve DataLoader (Windows 16 GB GPU için optimize edildi)
+hardware:
+  device: "auto"                          # "auto" -> CUDA varsa GPU, yoksa CPU
+  use_fp16: true                          # 16 GB VRAM'de bellek yarıya iner ve 2x hızlanır
+  num_workers: 2                          # Windows'ta hata verirse 0 yapın
+
+# Yöntem 1: Klasik Makine Öğrenmesi (k-NN, Random Forest, LightGBM)
+classical_ml:
+  knn_neighbors: 7
+  rf_n_estimators: 300
+  lgbm_n_estimators: 500
+  lgbm_learning_rate: 0.05
+
+# Yöntem 2: 2D Log-Mel Spektrogram + ResNet-18
+cnn_resnet:
+  batch_size: 32
+  epochs: 15
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  patience: 4                             # Early stopping sabrı
+  pretrained: true                        # ImageNet ön-eğitimli ağırlıklarla başla
+
+# Yöntem 3 & 4: Pre-trained SSL (WavLM-Base+) ve Önerilen CA-WavLM-LoRA
+ssl:
+  model_name: "microsoft/wavlm-base-plus"
+  batch_size: 16                          # 16 GB VRAM + fp16 için güvenli değer (OOM olursa 8 yapıp grad_accum=4 yapın)
+  grad_accum_steps: 2                     # Efektif batch size = 16 * 2 = 32
+  epochs: 8
+  baseline_lr: 0.001                      # Dondurulmuş omurga + MLP başlığı için
+  proposed_lr: 0.0002                     # LoRA + Multi-Layer Fusion + Attentive Pooling için
+  weight_decay: 0.01
+  patience: 3
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.1
+  codec_aug_prob: 0.6                     # Önerilen modelde eğitim sırasında codec/kanal bozulması uygulama olasılığı
+  label_smoothing: 0.05
+
+# Çapraz Veri Seti (OOD) Test Ayarları
+cross_domain:
+  max_eval_samples_per_dataset: 4000      # Hızlı test için her harici setten dengeli max örnek (tümü için null)
+  codec_stress_samples: 1000              # Sıkıştırılmış gerçek ses (FPR) stres testi örnek sayısı

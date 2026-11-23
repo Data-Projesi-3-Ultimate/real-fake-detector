@@ -4,6 +4,7 @@ venv/
 __pycache__/
 *.py[cod]
 *$py.class
+.ipynb_checkpoints/
 
 # İşletim sistemi ve IDE dosyaları
 .DS_Store
@@ -11,6 +12,22 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Proje veri ve çıktı klasörleri (Depoya yüklenmesini istemiyorsan aktif bırak)
+# Büyük veri setleri, sıkıştırılmış arşivler ve model ağırlıkları (Git'e yüklenmez!)
+data/
 for-2seconds/
 spektrogram_png/
+checkpoints/
+outputs/cache/
+*.tar
+*.tar.gz
+*.zip
+*.flac
+*.wav
+*.mp3
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.npz
+*.npy

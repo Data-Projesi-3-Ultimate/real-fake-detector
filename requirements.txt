@@ -1,0 +1,34 @@
+# ==============================================================================
+# Real vs. Fake Speech Deepfake Detector — Bağımlılıklar
+# NOT (ÖNEMLİ): Windows + 16 GB NVIDIA GPU makinesinde Python 3.10 veya 3.11
+# kullanın. Önce PyTorch'u CUDA ile ayrı kurun:
+#   pip install torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cu124
+# Ardından bu dosyayı kurun:
+#   pip install -r requirements.txt
+# ==============================================================================
+
+# Derin Öğrenme & Pre-trained Ses Modelleri (WavLM + LoRA)
+transformers>=4.44.0,<5.0.0
+peft>=0.12.0
+accelerate>=0.33.0
+datasets>=2.20.0,<4.0.0
+huggingface_hub>=0.24.0
+safetensors>=0.4.3
+
+# Ses İşleme (Windows uyumlu, harici SoX gerektirmez)
+soundfile>=0.12.1
+librosa>=0.10.2
+scipy>=1.11.0
+numpy>=1.26.0,<2.2.0
+
+# Klasik Makine Öğrenmesi & Veri Bilimi
+scikit-learn>=1.5.0
+lightgbm>=4.5.0
+pandas>=2.2.0
+PyYAML>=6.0.1
+joblib>=1.4.0
+
+# Görselleştirme & İlerleme Çubuğu
+matplotlib>=3.9.0
+seaborn>=0.13.2
+tqdm>=4.66.4
