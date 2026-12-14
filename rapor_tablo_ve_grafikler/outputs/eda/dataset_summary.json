@@ -1,0 +1,14 @@
+{
+  "full_matched_files": 140950,
+  "full_size_gb": 18.305,
+  "cv_working_files": 20000,
+  "cv_working_size_gb": 2.578,
+  "bonafide_count": 10000,
+  "spoof_count": 10000,
+  "unique_speakers": 760,
+  "n_folds": 5,
+  "unique_attacks": 8,
+  "mean_duration_sec": 6.921,
+  "mean_edge_silence_bonafide_sec": 0.328,
+  "mean_edge_silence_spoof_sec": 0.257
+}

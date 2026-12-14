@@ -1,0 +1,34 @@
+{
+  "clean_bonafide": {
+    "knn": 15.5,
+    "random_forest": 3.5,
+    "lightgbm": 2.9,
+    "resnet18_logmel": 0.5,
+    "wavlm_baseline": 2.7,
+    "proposed_ca_wavlm_lora": 0.1
+  },
+  "telephony_g711": {
+    "knn": 11.0,
+    "random_forest": 13.6,
+    "lightgbm": 5.8,
+    "resnet18_logmel": 17.4,
+    "wavlm_baseline": 8.6,
+    "proposed_ca_wavlm_lora": 0.1
+  },
+  "voip_whatsapp": {
+    "knn": 99.4,
+    "random_forest": 82.2,
+    "lightgbm": 56.3,
+    "resnet18_logmel": 8.5,
+    "wavlm_baseline": 18.4,
+    "proposed_ca_wavlm_lora": 2.0
+  },
+  "noisy_channel": {
+    "knn": 100.0,
+    "random_forest": 98.8,
+    "lightgbm": 98.0,
+    "resnet18_logmel": 6.5,
+    "wavlm_baseline": 46.6,
+    "proposed_ca_wavlm_lora": 1.4
+  }
+}

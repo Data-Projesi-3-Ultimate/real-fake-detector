@@ -71,7 +71,7 @@ def download_asvspoof5(asv_dir: Path, include_train: bool = False, delete_archiv
 
     archive_dir = asv_dir / "archives"
     files = [
-        "ASVspoof5_protocols.tar.gz",
+        "ASVspoof5_protocols.tar",
         "flac_D_aa.tar",
         "flac_D_ab.tar",
         "flac_D_ac.tar",
